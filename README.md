@@ -45,6 +45,10 @@ success-criteria checks.
 | File | What it is |
 |---|---|
 | `FLAIR_Group_4_notebook.ipynb` | Main notebook, fully executed: data, text and audio branches, late fusion, validation and test results. |
+| `Project-FLAIR_4_notebook.ipynb` | Final course submission copy of the main notebook (identical to `FLAIR_Group_4_notebook.ipynb`). |
+| `Project-FLAIR_4_notebook.pdf` | PDF export of the executed notebook, with all code and outputs. |
+| `data/README.txt` | Dataset description: source, version, size, features, target, preprocessing and license. |
+| `data/download_data.sh` | Downloads MTG-Jamendo at commit `cafd8e2` (add `--audio` for the 46 GB audio-low audio). |
 | `FLAIR_Group_4_results/` | Result tables (`validation_results.csv`, per-tag CSVs, LaTeX table rows), `run_info.json` with package versions, and `musicnn_embeddings_all.npz` (all 17,982 track embeddings: `ids`, `emb`). |
 
 ## Running it locally
