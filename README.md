@@ -49,7 +49,8 @@ success-criteria checks.
 | `Project-FLAIR_4_notebook.pdf` | PDF export of the executed notebook, with all code and outputs. |
 | `data/README.txt` | Dataset description: source, version, size, features, target, preprocessing and license. |
 | `data/download_data.sh` | Downloads MTG-Jamendo at commit `cafd8e2` (add `--audio` for the 46 GB audio-low audio). |
-| `FLAIR_Group_4_results/` | Result tables (`validation_results.csv`, per-tag CSVs, LaTeX table rows), `run_info.json` with package versions, and `musicnn_embeddings_all.npz` (all 17,982 track embeddings: `ids`, `emb`). |
+| `FLAIR_Group_4_results/` | Result tables (`validation_results.csv`, per-tag CSVs, `uncommon_tags_validation.csv`, `uncommon_tags_test.csv`, LaTeX table rows), `run_info.json` with package versions, and `musicnn_embeddings_all.npz` (all 17,982 track embeddings: `ids`, `emb`). |
+| `final_submission/` | The seven final course files: paper PDF and LaTeX source, notebook and its PDF, dataset package, review response, and presentation slides. |
 
 ## Running it locally
 
@@ -57,16 +58,16 @@ success-criteria checks.
 
 ```bash
 python3 -m venv ~/flair-venv && source ~/flair-venv/bin/activate
-pip install scikit-learn==1.6.1 essentia-tensorflow==2.1b6.dev1389 numpy pandas scipy joblib jupyter nbconvert ipykernel
+pip install scikit-learn==1.6.1 numpy==2.5.4 pandas==3.1.1 scipy==1.18.1 joblib==1.6.0 essentia-tensorflow==2.1b6.dev1389 jupyter nbconvert ipykernel
 git clone https://github.com/Lerbernard/flair-mood-tagging.git && cd flair-mood-tagging
 ```
 
 The notebook clones MTG-Jamendo at commit `cafd8e2` itself. Two switches in the setup cell control the run:
 
 * `RUN_AUDIO`: `True` downloads the audio (46 GB in 100 archives, processed and deleted one at a time)
-  and extracts the MusiCNN embeddings; this takes many hours. `False` reuses the saved embeddings.
-  To reuse them, put `FLAIR_Group_4_results/musicnn_embeddings_all.npz` into
-  `FLAIR_Group_4_results/musicnn_embeddings/`.
+  and extracts the MusiCNN embeddings; this takes many hours. `False` reuses the saved embeddings in
+  `FLAIR_Group_4_results/musicnn_embeddings_all.npz`, and downloads that file from this repository if
+  the notebook is run on its own.
 * `RUN_FINAL_TEST`: `True` evaluates once on the held-out test split. Only turn it on after every
   model choice is final.
 

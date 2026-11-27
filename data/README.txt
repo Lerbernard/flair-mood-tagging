@@ -91,9 +91,12 @@ Project-FLAIR_4_notebook.ipynb without downloading the 46 GB of audio.
 
 7. Reproducing the results without the audio
 ---------------------------------------------
-  1. Put Project-FLAIR_4_notebook.ipynb in an empty folder.
-  2. Create the folder FLAIR_Group_4_results/musicnn_embeddings/ next to it and copy
-     embeddings/musicnn_embeddings_all.npz into that folder.
+  1. Put Project-FLAIR_4_notebook.ipynb in any folder (or clone
+     https://github.com/Lerbernard/flair-mood-tagging). If the file
+     FLAIR_Group_4_results/musicnn_embeddings_all.npz is not next to it, the notebook downloads it
+     from the repository; to work offline, create FLAIR_Group_4_results/ and copy
+     embeddings/musicnn_embeddings_all.npz from this package into it.
+  2. Install the packages listed in the notebook's first cell.
   3. Keep RUN_AUDIO = False in the notebook's setup cell (RUN_FINAL_TEST = True prints the
      test results) and run all cells. The notebook clones the dataset repository and checks out
      commit cafd8e2 itself, so the files under mtg-jamendo/ are provided for inspection and
